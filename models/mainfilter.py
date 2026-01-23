@@ -10,12 +10,8 @@ import volatility, volume
 
 VOLUME_THRESHOLD = 0.4
 
-#PLACEHOLDER (loovdrish delete this once ur volatility_filter function is complete)
-def volatility_filter(dataframe):
-    return None 
-
 def main_filter(dataframe):
-    volatiliy_series = volatility_filter(dataframe)
+    volatiliy_series = volatility.validate_volatility(dataframe)
     
     volume_col = dataframe.iloc[:,1]
     volume_series = volume.volume_filter(volume_col)
